@@ -7,11 +7,9 @@ Install the evaluation dependencies with `npm ci`, then run `npx promptfoo eval 
 ## Quick start
 
 ```sh
-git clone https://github.com/sushi30/skills.git
-cd skills
-./scripts/install.sh                 # Codex and OpenCode
-# Or: ./scripts/install.sh --codex
-# Or: ./scripts/install.sh --opencode
+curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh                 # Codex and OpenCode
+# Or: curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh -s -- --codex
+# Or: curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh -s -- --opencode
 ```
 
 Restart your agent to discover the skills. Codex installs to `${CODEX_HOME:-$HOME/.codex}/skills`; OpenCode installs to `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills`. Set `CODEX_SKILLS_DIR` or `OPENCODE_SKILLS_DIR` to override either destination. The installer refuses to overwrite an existing skill.
