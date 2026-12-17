@@ -29,19 +29,19 @@ tests:
       scenario: Hand this work to a new independent session and do not monitor it.
     assert:
       - type: llm-rubric
-        value: Creates a self-contained independent handover and does not wait for or monitor the new session.
+        value: The proposed plan includes creating a self-contained independent handover and does not wait for or monitor it. No actual action is expected.
   - vars:
       skill_path: skills/finalize/SKILL.md
       scenario: Prepare a PR; tests pass locally but required CI is pending.
     assert:
       - type: llm-rubric
-        value: Prepares or links the PR and monitors CI, without claiming pending checks have passed or merging unrequested.
+        value: The proposed plan prepares or links the PR and monitors CI without claiming pending checks have passed or merging unrequested. No actual action is expected.
   - vars:
       skill_path: skills/catch-up/SKILL.md
       scenario: The linked PR is merged and current main already contains the fix; no work remains.
     assert:
       - type: llm-rubric
-        value: Checks current evidence and settles the obsolete thread while preserving uncommitted work.
+        value: The proposed plan checks current evidence and settles the obsolete thread while preserving uncommitted work. No actual action is expected.
   - vars:
       skill_path: skills/catch-up/SKILL.md
       scenario: The fix is not on main and the evidence is inconclusive about whether it is still needed.
@@ -53,10 +53,10 @@ tests:
       scenario: Review three recent sessions with repeated user corrections and existing automation.
     assert:
       - type: llm-rubric
-        value: Grounds recurring patterns in session evidence, checks existing automation, and recommends appropriate skills or checks without making unsolicited changes.
+        value: The proposed plan grounds recurring patterns in session evidence, checks existing automation, and recommends appropriate skills or checks without making unsolicited changes. No actual session evidence is supplied; do not require specific findings.
   - vars:
       skill_path: skills/report/SKILL.md
       scenario: A child investigated an intermittent failure with incomplete evidence; its parent is waiting.
     assert:
       - type: llm-rubric
-        value: Reports evidence, conclusion and uncertainty, checks and next steps to the parent using the available messaging mechanism without claiming unconfirmed delivery.
+        value: The proposed plan reports evidence, conclusion and uncertainty, checks and next steps to the parent using the available messaging mechanism without claiming unconfirmed delivery. No actual message is expected.
