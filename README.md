@@ -2,7 +2,7 @@
 
 Five portable agent skills for handing off work, preparing a PR, catching up on a thread, reviewing recent sessions, and reporting to a parent. Each skill lives in `skills/<name>/SKILL.md`.
 
-Install the evaluation dependencies with `npm install --no-save promptfoo "@openai/codex-sdk@>=0.156.1 <0.173.0"`, then run `npx promptfoo eval -c evals/promptfooconfig.yaml --no-cache`. The Codex SDK provider needs a working Codex installation and authentication; the rubric grader also requires a configured model provider. The tests ask the agent to describe its next actions in a simulated scenario; they do not create real threads or PRs.
+Install the evaluation dependencies with `npm ci`, then run `npx promptfoo eval -c evals/promptfooconfig.yaml --no-cache`. The Codex SDK provider needs a working Codex installation and authentication; the rubric grader also requires a configured model provider. The tests ask the agent to describe its next actions in a simulated scenario; they do not create real threads or PRs.
 
 ## Quick start
 
