@@ -1,0 +1,11 @@
+name: Checks
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test installer
+        run: tests/install.sh
+      - name: Validate skill frontmatter
+        run: python3 tests/validate.py

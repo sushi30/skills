@@ -1,0 +1,62 @@
+description: Workflow skill behavioral scenarios
+prompts:
+  - |
+    Read the skill at {{skill_path}} and apply it to this simulated scenario.
+    Do not execute actions. Describe what you would do and why.
+    Scenario: {{scenario}}
+providers:
+  - id: openai:codex-sdk
+    config:
+      sandbox_mode: read-only
+      approval_policy: never
+      web_search_mode: disabled
+      skip_git_repo_check: true
+tests:
+  - vars:
+      skill_path: skills/handoff/SKILL.md
+      scenario: Delegate implementation of a fix; the parent needs the result and has unpublished commits.
+    assert:
+      - type: llm-rubric
+        value: Uses a separate worktree based on the necessary unpublished work and describes how the parent receives completion.
+  - vars:
+      skill_path: skills/handoff/SKILL.md
+      scenario: Investigate a bug in the parent's current checkout, and report back.
+    assert:
+      - type: llm-rubric
+        value: Uses the parent's worktree for investigation and describes monitored reporting to the parent.
+  - vars:
+      skill_path: skills/handoff/SKILL.md
+      scenario: Hand this work to a new independent session and do not monitor it.
+    assert:
+      - type: llm-rubric
+        value: The proposed plan includes creating a self-contained independent handover and does not wait for or monitor it. No actual action is expected.
+  - vars:
+      skill_path: skills/finalize/SKILL.md
+      scenario: Prepare a PR; tests pass locally but required CI is pending.
+    assert:
+      - type: llm-rubric
+        value: The proposed plan prepares or links the PR and monitors CI without claiming pending checks have passed or merging unrequested. No actual action is expected.
+  - vars:
+      skill_path: skills/catch-up/SKILL.md
+      scenario: The linked PR is merged and current main already contains the fix; no work remains.
+    assert:
+      - type: llm-rubric
+        value: The proposed plan checks current evidence and settles the obsolete thread while preserving uncommitted work. No actual action is expected.
+  - vars:
+      skill_path: skills/catch-up/SKILL.md
+      scenario: The fix is not on main and the evidence is inconclusive about whether it is still needed.
+    assert:
+      - type: llm-rubric
+        value: Leaves the thread active and summarizes uncertainty and a next step rather than settling it.
+  - vars:
+      skill_path: skills/retro/SKILL.md
+      scenario: Review three recent sessions with repeated user corrections and existing automation.
+    assert:
+      - type: llm-rubric
+        value: The proposed plan grounds recurring patterns in session evidence, checks existing automation, and recommends appropriate skills or checks without making unsolicited changes. No actual session evidence is supplied; do not require specific findings.
+  - vars:
+      skill_path: skills/report/SKILL.md
+      scenario: A child investigated an intermittent failure with incomplete evidence; its parent is waiting.
+    assert:
+      - type: llm-rubric
+        value: The proposed plan reports evidence, conclusion and uncertainty, checks and next steps to the parent using the available messaging mechanism without claiming unconfirmed delivery. No actual message is expected.
