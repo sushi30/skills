@@ -1,6 +1,14 @@
 #!/bin/sh
 set -eu
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ -f "$0" ] && [ -d "$(dirname -- "$0")/../skills" ]; then
+  root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+else
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+  curl -fsSL https://github.com/sushi30/skills/archive/refs/heads/main.tar.gz -o "$tmp/skills.tar.gz"
+  tar -xzf "$tmp/skills.tar.gz" -C "$tmp"
+  root=$tmp/skills-main
+fi
 codex=0
 opencode=0
 if [ "$#" -eq 0 ]; then codex=1; opencode=1; fi
