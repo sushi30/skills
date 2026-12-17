@@ -4,6 +4,22 @@ description: Prepare work for review in a pull or merge request and monitor its 
 ---
 # Finalize
 
-Review the work against the request, inspect the diff and working tree, and protect unrelated changes. Run appropriate checks, fix issues, and describe meaningful limitations. Prepare a focused commit and a reviewable PR/MR against the right base; include the problem, solution and validation. Respect repository instructions and existing authorization. Do not merge unless explicitly requested.
+## 1. Establish scope and review
 
-After pushing, use the harness's PR linking and monitoring facilities if available. Check the current head, CI and review status. Fix actionable failures, rerun relevant checks, push updates, and keep monitoring the current head until required CI passes or an external blocker needs the developer. Avoid polling loops where a watcher exists. Return the PR link, head, CI and review state and any blocker. Do not claim success for pending, failed, skipped or unavailable checks; stop watching when the harness requires it.
+Read the task and repository delivery instructions. Inspect `git status --short --branch`, `git diff`, `git diff --cached`, and the branch's changes against its target base. Identify unrelated or uncommitted user work and preserve it. Review the change for correctness, missing cases, secrets, and whether it meets the request; fix actionable issues.
+
+## 2. Validate and prepare a commit
+
+Run the repository's required checks and focused tests for the change. Diagnose and fix failures attributable to this work; record pre-existing or external blockers accurately. Stage only intended files, inspect `git diff --cached --check` and `git diff --cached`, then create a focused commit. Do not amend or rewrite another person's work without authorization.
+
+## 3. Publish for review
+
+Determine the target base and existing PR/MR before creating another. Fetch the base, for example `git fetch origin main` when `main` is the target, and check whether the branch is behind or conflicts. Update it using the repository's workflow while preserving user work; do not force-push without appropriate authorization. Push the branch, for example `git push -u origin <branch>`, and create or update the PR/MR. Describe the problem, resulting behavior and validation, with outstanding limitations. Link the PR in the harness when supported. Do not merge unless explicitly requested.
+
+## 4. Monitor and respond
+
+Inspect the current PR head, required CI and review status. Use the harness's PR watcher when available, rather than a polling loop. For actionable failures, inspect logs, fix the underlying issue, rerun relevant local checks, push, and monitor the new head. Stop and report an external blocker or repeated failure that cannot be resolved. Do not treat pending, skipped, unavailable or failing checks as passing.
+
+## 5. Hand back
+
+When required CI passes, report the PR link, current head, checks, review state and any remaining caveats. If the harness requires a watcher to end the turn, register it after pushing and let it resume the thread on completion; follow its unwatch rules. If monitoring is unavailable, state that explicitly instead of promising a later update.

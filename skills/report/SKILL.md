@@ -4,4 +4,18 @@ description: Report a child session's findings, implementation outcome, or block
 ---
 # Report
 
-Identify the parent and the original task. Synthesize the outcome for the parent's decision: conclusion, evidence with file paths or links, changes made, checks and results, remaining risks or uncertainty, and a concrete next step. For an investigation distinguish observed facts from hypotheses and note failed or unavailable checks. Keep it concise and avoid secrets. Send the report through the harness's parent-agent messaging mechanism, if available, then finish the child session. If no parent or messaging mechanism is available, provide the report in the session and state that delivery was unavailable. Never claim it was delivered without confirmation.
+## 1. Identify recipient and scope
+
+Find the parent session and original brief. Check what decision the parent needs to make, the requested output and any constraints on disclosure. If no parent or messaging mechanism is available, prepare the report locally and say delivery is unavailable.
+
+## 2. Gather evidence
+
+Review the work performed, relevant paths or links, changes, tests and results. For an investigation, separate observed facts from hypotheses and note failed or unavailable checks. For implementation, identify the branch or commit and any uncommitted changes. Do not expose secrets.
+
+## 3. Compose the report
+
+Lead with the conclusion or blocker. Include concise evidence with paths or links, changes made, checks and outcomes, uncertainty or risks, and a concrete recommended next step. State when work is incomplete rather than implying success. Give enough context for the parent to act without replaying the investigation.
+
+## 4. Deliver and finish
+
+Send the report through the harness's parent-agent messaging mechanism, if available. Confirm delivery from the tool result; never claim it was sent when it failed. Finish the child session with the same essential outcome and any delivery failure.

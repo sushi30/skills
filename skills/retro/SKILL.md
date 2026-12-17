@@ -4,6 +4,18 @@ description: Review recent agent sessions for recurring patterns worth turning i
 ---
 # Retro
 
-Find and read the user's recent sessions through available session tools or local records. If access or coverage is limited, say so. Identify repeated friction, corrections, successful practices and missed checks, grounded in specific session evidence; distinguish one-off incidents from patterns. Inspect existing skills, commands and checks before suggesting a new one.
+## 1. Gather the sessions
 
-Rank a small set of actionable recommendations by impact and recurrence. For each, explain the evidence, proposed behavior, and whether a skill, command, automated check, or existing instruction change fits best. Avoid exposing secrets from logs. Report recommendations; make changes only when the user asks for them.
+Find the user's recent sessions through available session tools or local records; use a user-specified range if given. Read primary session content and outcomes, including corrections and failed attempts. State the time range and any access or coverage limitations. Do not copy secrets into the report.
+
+## 2. Identify patterns
+
+Compare sessions for repeated friction, user corrections, successful practices, missed checks, tool or context problems, and handoff failures. Separate recurring evidence from a single incident; capture concrete session references and outcomes rather than inventing causes.
+
+## 3. Check what already exists
+
+Inspect relevant existing skills, commands, repository instructions, tests and CI before proposing additions. Prefer fixing an existing workflow when it covers the problem. Consider a deterministic check for a mechanical mistake, a skill for reusable judgment, a command for a repeatable invocation, and harness changes for tool or access gaps.
+
+## 4. Recommend
+
+Rank a small set by impact and recurrence. For each include the evidence, proposed behavior, best implementation location, and expected benefit or tradeoff. Flag weak evidence and useful practices to retain. Report the findings; implement changes only when requested.
