@@ -4,6 +4,8 @@ description: Prepare work for review in a pull or merge request and monitor its 
 ---
 # Finalize
 
+If the user requests finalization while implementation is in progress, treat it as a queued instruction: finish the authorized implementation and its checks, then carry out this workflow in the same session. Do not stop after the implementation or require the user to repeat the request.
+
 ## 1. Establish scope and review
 
 Read the task and repository delivery instructions. Inspect `git status --short --branch`, `git diff`, `git diff --cached`, and the branch's changes against its target base. Identify unrelated or uncommitted user work and preserve it. Review the change for correctness, missing cases, secrets, and whether it meets the request; fix actionable issues.

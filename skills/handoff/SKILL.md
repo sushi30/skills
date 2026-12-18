@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Hand work to another agent session, either as monitored delegation or an independent handover. Trigger on handoff, delegate, handover when the request matches this workflow.
+description: Hand work to a new independent session, or delegate to a monitored child when explicitly requested. Trigger on handoff, delegate, handover when the request matches this workflow.
 ---
 # Handoff
 
@@ -12,8 +12,8 @@ Identify the requested outcome, scope, constraints, relevant files, acceptance c
 
 - **Implementation:** use a separate worktree based on the parent revision that contains the required committed work. If the task depends on uncommitted changes, make them available through an authorized, reviewable mechanism before launching; do not silently omit them. Use the harness's worktree isolation mechanism when it provides one.
 - **Investigation:** use the parent's existing worktree, so the child sees the same state. Describe it as read-only unless edits are requested.
-- **Delegation (default):** use a child agent when the parent needs its result. Decide whether the parent will wait or do independent work, and use the harness's completion or wait mechanism. Do not poll when the harness provides notification.
-- **Independent handover:** when the user asks to hand over and forget, create a separate session using the harness's thread mechanism. Give it a complete brief and return its link; do not monitor it unless asked.
+- **Independent handover (default):** a handoff starts a new independent session. In T3 Code, use `t3_thread_launch` (or `create_threads` for multiple sessions), with `workspaceStrategy` when a separate worktree is needed. Give it a complete brief and return its link; do not monitor it unless asked.
+- **Delegation:** when the user explicitly asks for a child or monitored delegation, use a child agent. Decide whether the parent will wait or do independent work, and use the harness's completion or wait mechanism. Do not poll when the harness provides notification.
 
 Honor an explicitly requested base or mode. If the harness cannot supply the needed workspace or session type, explain the limitation and do not claim isolation.
 
