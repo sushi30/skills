@@ -12,4 +12,4 @@ curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install
 # Or: curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh -s -- --opencode
 ```
 
-Restart your agent to discover the skills. Codex installs to `${CODEX_HOME:-$HOME/.codex}/skills`; OpenCode installs to `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills`. Set `CODEX_SKILLS_DIR` or `OPENCODE_SKILLS_DIR` to override either destination. The installer refuses to overwrite an existing skill.
+Restart your agent to discover the skills. Codex installs to `${CODEX_HOME:-$HOME/.codex}/skills`; OpenCode installs to `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills`. Set `CODEX_SKILLS_DIR` or `OPENCODE_SKILLS_DIR` to override either destination. Re-running the installer replaces existing copies of its skills.
