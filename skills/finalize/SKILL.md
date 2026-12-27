@@ -16,7 +16,7 @@ Run the repository's required checks and focused tests for the change. Diagnose 
 
 ## 3. Publish for review
 
-Determine the target base and existing PR/MR before creating another. Fetch the base, for example `git fetch origin main` when `main` is the target, and check whether the branch is behind or conflicts. Update it using the repository's workflow while preserving user work; do not force-push without appropriate authorization. Push the branch, for example `git push -u origin <branch>`, and create or update the PR/MR. Describe the problem, resulting behavior and validation, with outstanding limitations. Link the PR in the harness when supported. Do not merge unless explicitly requested.
+Determine the target base and existing PR/MR before creating another. Fetch the base, for example `git fetch origin main` when `main` is the target, and check whether the branch is behind or conflicts. Update it using the repository's workflow while preserving user work; do not force-push without appropriate authorization. Push the branch, for example `git push -u origin <branch>`, and create or update the PR/MR. Describe the problem, resulting behavior and validation, with outstanding limitations. If the PR/MR closes or resolves a Plane ticket, mention the ticket's identifier and URL in the description; use a closing keyword only when the repository's integration supports it. If an existing PR/MR omits the ticket, update its description. Link the PR in the harness when supported. Do not merge unless explicitly requested.
 
 ## 4. Monitor and respond
 
