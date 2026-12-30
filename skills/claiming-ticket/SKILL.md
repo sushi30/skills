@@ -19,6 +19,19 @@ Comments and status changes are not an atomic lock. Simultaneous claims can race
 
 For Plane, discover the connected Plane MCP tools and current schemas, including through MCPHub when available. Use `plane-workitem` to identify and read the issue and `plane-workitem_comment` to list and create comments; escape inserted values as HTML for `comment_html`. For Trello, load the `trello` skill and use its card and comment operations or equivalent connected tools. If the service or credentials are unavailable, explain what is missing and stop.
 
+## Claim flow
+
+1. Identify the ticket from context, URL, or ID; ask if ambiguous. Read its status and all comments and resolve ownership according to the shared skill. If this host and session already have an active claim, reuse it; stop on any other active or ambiguous claim.
+2. Find the actual in-progress state or list. For Plane, discover `plane-state` and list the project's states, preferring the state named In Progress; the `started` group can contain multiple states. Ask if the destination is missing or ambiguous. Move the ticket there using `plane-workitem` update with the selected state UUID, or the equivalent Trello move operation, leaving unrelated fields unchanged. If the move fails, stop and report it.
+3. Unless the current identity already has an active claim, add the claim comment defined in `claiming-ticket`. If adding it fails, report that the ticket moved but the claim was not recorded.
+4. Re-read the ticket and comments. If another active or ambiguous claim exists, report the conflict and stop work until the user resolves it. Otherwise report the ticket, state, host, and session ID.
+
+## Unclaim flow
+
+1. Identify the ticket from context, URL, or ID; ask if ambiguous. Read the ticket and all comments and identify the active claim according to the shared skill. If no matching active claim exists, report it without adding a duplicate release. Ask when the intended claim or owner is ambiguous.
+2. Add the appropriate release comment defined in `claiming-ticket`, using the identity of the claim being released. Preserve the claim comment and ticket status.
+3. Re-read comments to verify the release. Report the ticket and released claim; if the comment fails or cannot be verified, report that instead. Report any concurrent or ambiguous claims for the user to resolve.
+
 ## Mention the ticket in a pull request
 
 When a pull request is intended to close or resolve the claimed Plane ticket, mention the ticket's identifier and URL in the PR description, for example:
