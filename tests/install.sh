@@ -3,12 +3,15 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-export CODEX_SKILLS_DIR="$tmp/codex" OPENCODE_SKILLS_DIR="$tmp/opencode"
+export CODEX_SKILLS_DIR="$tmp/codex" OPENCODE_SKILLS_DIR="$tmp/opencode" CLAUDE_SKILLS_DIR="$tmp/claude"
 "$root/scripts/install.sh" --codex
 [ -f "$CODEX_SKILLS_DIR/handoff/SKILL.md" ]
 [ ! -e "$OPENCODE_SKILLS_DIR" ]
+[ ! -e "$CLAUDE_SKILLS_DIR" ]
 "$root/scripts/install.sh" --opencode
 [ -f "$OPENCODE_SKILLS_DIR/report/SKILL.md" ]
+"$root/scripts/install.sh" --claude
+[ -f "$CLAUDE_SKILLS_DIR/report/SKILL.md" ]
 touch "$CODEX_SKILLS_DIR/handoff/stale"
 "$root/scripts/install.sh" --codex
 [ -f "$CODEX_SKILLS_DIR/handoff/SKILL.md" ]

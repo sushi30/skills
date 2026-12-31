@@ -11,18 +11,21 @@ else
 fi
 codex=0
 opencode=0
-if [ "$#" -eq 0 ]; then codex=1; opencode=1; fi
+claude=0
+if [ "$#" -eq 0 ]; then codex=1; opencode=1; claude=1; fi
 for arg in "$@"; do
   case "$arg" in
     --codex) codex=1 ;;
     --opencode) opencode=1 ;;
-    *) echo "Usage: $0 [--codex] [--opencode]" >&2; exit 2 ;;
+    --claude) claude=1 ;;
+    *) echo "Usage: $0 [--codex] [--opencode] [--claude]" >&2; exit 2 ;;
   esac
 done
 codex_dir=${CODEX_SKILLS_DIR:-${CODEX_HOME:-$HOME/.codex}/skills}
 opencode_dir=${OPENCODE_SKILLS_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills}
-for target in codex opencode; do
-  case "$target" in codex) [ "$codex" = 1 ] || continue; dir=$codex_dir ;; opencode) [ "$opencode" = 1 ] || continue; dir=$opencode_dir ;; esac
+claude_dir=${CLAUDE_SKILLS_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills}
+for target in codex opencode claude; do
+  case "$target" in codex) [ "$codex" = 1 ] || continue; dir=$codex_dir ;; opencode) [ "$opencode" = 1 ] || continue; dir=$opencode_dir ;; claude) [ "$claude" = 1 ] || continue; dir=$claude_dir ;; esac
   mkdir -p "$dir"
   for skill in "$root"/skills/*; do
     name=${skill##*/}
