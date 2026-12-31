@@ -25,6 +25,10 @@ Report a link and one line per piece. A launch is not a result: say what is stil
 
 ## 3. Gather
 
-For sub-agents, combine the results and resolve disagreements. Do not monitor independent sessions unless asked. When asked for status, read each one and report its state, PR and what it needs from the user, plus any conflicts and merge order.
+How results come back depends on where each piece ran. A fan-out with both kinds follows both.
+
+**Sub-agents:** this session owns the result. Wait for them, check their evidence, resolve disagreements, and deliver one combined answer.
+
+**Top-level sessions:** each session owns its result. Do not wait for or monitor them unless asked. When asked for status, read each one and report its state, PR and what it needs from the user, plus any conflicts and merge order.
 
 Work found later can join the fan-out; check it for overlap first.
