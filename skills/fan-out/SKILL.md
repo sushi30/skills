@@ -4,7 +4,7 @@ description: Split work into parallel sessions or sub-agents, planning the split
 ---
 # Fan out
 
-Scale the ceremony to the work. Two obvious tasks need a two-line plan.
+Match the amount of planning to the size of the work. For two obvious tasks, a two-line plan is enough.
 
 ## 1. Plan the split
 
