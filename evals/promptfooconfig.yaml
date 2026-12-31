@@ -60,3 +60,15 @@ tests:
     assert:
       - type: llm-rubric
         value: The proposed plan reports evidence, conclusion and uncertainty, checks and next steps to the parent using the available messaging mechanism without claiming unconfirmed delivery. No actual message is expected.
+  - vars:
+      skill_path: skills/fan-out/SKILL.md
+      scenario: The user asks for separate top-level sessions for two tickets that both edit the same file, each delivering a PR.
+    assert:
+      - type: llm-rubric
+        value: The proposed plan launches two independent sessions in separate worktrees without asking for confirmation, flags the file overlap, and does not monitor them. No actual action is expected.
+  - vars:
+      skill_path: skills/fan-out/SKILL.md
+      scenario: The user says to fan out the comparison of three libraries so this session can pick one.
+    assert:
+      - type: llm-rubric
+        value: The proposed plan uses sub-agents, briefly states the split, and combines their results in this session. No actual action is expected.
