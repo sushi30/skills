@@ -7,9 +7,10 @@ Install the evaluation dependencies with `npm ci`, then run `npx promptfoo eval 
 ## Quick start
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh                 # Codex and OpenCode
+curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh                 # Codex, OpenCode and Claude Code
 # Or: curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh -s -- --codex
 # Or: curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh -s -- --opencode
+# Or: curl -fsSL https://raw.githubusercontent.com/sushi30/skills/main/scripts/install.sh | sh -s -- --claude
 ```
 
-Restart your agent to discover the skills. Codex installs to `${CODEX_HOME:-$HOME/.codex}/skills`; OpenCode installs to `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills`. Set `CODEX_SKILLS_DIR` or `OPENCODE_SKILLS_DIR` to override either destination. Re-running the installer replaces existing copies of its skills.
+Restart your agent to discover the skills. Codex installs to `${CODEX_HOME:-$HOME/.codex}/skills`; OpenCode installs to `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills`; Claude Code installs to `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills`. Set `CODEX_SKILLS_DIR`, `OPENCODE_SKILLS_DIR` or `CLAUDE_SKILLS_DIR` to override a destination. Re-running the installer replaces existing copies of its skills.
