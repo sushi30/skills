@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 
 skills = list(Path('skills').glob('*/SKILL.md'))
-assert len(skills) == 8, 'Expected eight skills'
+assert len(skills) == 9, 'Expected nine skills'
 for skill in skills:
     content = skill.read_text()
     match = re.match(r'^---\nname: ([a-z0-9-]+)\ndescription: (.+)\n---\n', content)
